@@ -17,7 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#7a7a7a,#8c8c8c);--line:light-dark(#e8e8e8,#232323);--soft:light-dark(#f4f4f4,#161616)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
@@ -36,18 +36,37 @@ body{transition:background-color .35s ease,color .35s ease}
 .js .sec.on .row,.js .sec.on .mail,.js .sec.on .social{opacity:1;transform:none}
 .bar nav a{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 4px)/0 1px no-repeat;transition:background-size .3s ease,color .2s}
 .bar nav a:hover{background-size:100% 1px}
+
+/* more motion: letter entrance, progress bar, active nav, small hover touches */
+.mast h1 .ch{display:inline-block;animation:drop .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*35ms)}
+@keyframes drop{from{opacity:0;transform:translateY(.45em) rotate(4deg)}}
+.prog{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}
+.bar nav a.now{color:var(--ink);background-size:100% 1px}
+.word{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.says:hover .word{transform:rotate(2deg) scale(1.04)}
+.row .t{display:inline-block;transition:transform .25s ease}
+a.row:hover .t,summary.row:hover .t,li.row:hover .t{transform:translateX(4px)}
+.copy.ok{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{50%{transform:scale(1.08)}}
+.social a{transition:border-color .2s,transform .2s}
+.social a:hover{transform:translateY(-2px)}
+footer a{transition:color .2s}footer a:hover{color:var(--ink)}
+.bar .me{display:inline-block;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.bar .me:hover{transform:rotate(-8deg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
 
 <style>
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background-color .35s ease}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
 .bar .me{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em}
 .bar nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
 .bar nav a,.bar nav button{color:var(--mute);background:none;border:0;font:inherit;padding:8px 0;cursor:pointer}
 .bar nav a:hover,.bar nav button:hover{color:var(--ink)}
+@media(max-width:600px){.bar{padding:14px 0;gap:12px}.bar nav{flex-wrap:nowrap;gap:0 13px;font-size:14px;overflow-x:auto;scrollbar-width:none}.bar nav::-webkit-scrollbar{display:none}.bar nav a,.bar nav button{white-space:nowrap}html{scroll-padding-top:64px}}
 .mast{padding:clamp(48px,10vh,104px) 0 clamp(48px,8vh,88px)}
 .mast h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(46px,8vw,92px);line-height:.95;letter-spacing:-.045em;margin:0}
 .says{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(22px,3vw,34px);line-height:1.15;letter-spacing:-.025em;margin:clamp(14px,2vw,22px) 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.25em}
@@ -59,14 +78,18 @@ body{transition:background-color .35s ease,color .35s ease}
 .bio .m{color:var(--mute);font-size:15px}
 .sample{font-size:13px;color:var(--mute);margin-top:6px}
 </style>
+<div class="top">
+<div class="col">
+<div class="bar">
+  <a class="me" href="#" id="initials">JM</a>
+  <nav aria-label="Primary">
+    <a href="#ventures">Work</a><a href="#recognition">Recognition</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
+    <button id="theme" type="button" aria-label="Switch light or dark mode">Dark</button>
+  </nav>
+</div>
+</div>
+</div>
 <header class="col">
-  <div class="bar">
-    <a class="me" href="#" id="initials">JM</a>
-    <nav aria-label="Primary">
-      <a href="#ventures">Work</a><a href="#recognition">Recognition</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
-      <button id="theme" type="button" aria-label="Switch light or dark mode">Dark</button>
-    </nav>
-  </div>
   <div class="mast">
     <h1 id="name"></h1>
     <p class="says"><span id="lead"></span><span class="word" id="word" aria-live="polite"><span></span></span></p>
@@ -79,7 +102,7 @@ main{padding-bottom:16px}
 .sec{display:grid;grid-template-columns:180px minmax(0,1fr);gap:0 24px;border-top:1px solid var(--ink);padding:22px 0 60px}
 .sec>h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:24px;letter-spacing:-.03em;line-height:1.1;margin:8px 0 14px}
 .sec>h2 sup{font-family:Inter,sans-serif;font-size:12px;font-weight:500;color:var(--mute);margin-left:5px;vertical-align:top}
-@media(min-width:760px){.sec>h2{position:sticky;top:20px;align-self:start}}
+@media(min-width:760px){.sec>h2{position:sticky;top:84px;align-self:start}}
 @media(max-width:760px){.sec{grid-template-columns:1fr}}
 .list{list-style:none;margin:0;padding:0}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;padding:13px 12px;margin:0 -12px;border-bottom:1px solid var(--line);align-items:baseline;border-radius:6px;transition:background .2s}
@@ -174,7 +197,8 @@ const $=id=>document.getElementById(id);
 
 document.title=S.name;
 $("initials").textContent=S.initials||"";
-$("name").textContent=S.name;$("fname").textContent=S.name;
+$("name").setAttribute("aria-label",S.name);
+$("name").innerHTML=[...S.name].map((c,i)=>c===" "?" ":`<span class="ch" aria-hidden="true" style="--n:${i}">${esc(c)}</span>`).join("");$("fname").textContent=S.name;
 $("lead").textContent=S.lead||"";
 $("word").innerHTML=`<span>${esc(words[0]||"")}</span>`;
 $("bio").innerHTML=(S.bio||[]).map(p=>`<p>${esc(p)}</p>`).join("")+
@@ -215,7 +239,7 @@ $("mail").innerHTML=`<a href="mailto:${esc(mail)}">${esc(mail)}</a><button class
 $("why").textContent=why;
 $("copy").addEventListener("click",async e=>{
   const b=e.currentTarget;
-  try{await navigator.clipboard.writeText(mail);b.textContent="Copied!"}catch{b.textContent="Select it above"}
+  try{await navigator.clipboard.writeText(mail);b.textContent="Copied!";b.classList.remove("ok");void b.offsetWidth;b.classList.add("ok")}catch{b.textContent="Select it above"}
   setTimeout(()=>{b.textContent="Copy"},1500);
 });
 
@@ -230,6 +254,20 @@ tb.addEventListener("click",()=>{
   label();
 });
 $("yr").textContent=new Date().getFullYear();
+
+/* reading progress bar and active section in the nav */
+const prog=$("prog"),navs=[...document.querySelectorAll(".bar nav a")];
+const secs=navs.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+let ticking=false;
+const onScroll=()=>{ticking=false;
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`;
+  let cur=null;for(const sec of secs){if(sec.getBoundingClientRect().top<innerHeight*.35)cur=sec}
+  navs.forEach(a=>a.classList.toggle("now",!!cur&&a.getAttribute("href")==="#"+cur.id));
+};
+addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+
 /* scroll reveal: sections fade up as they enter the screen */
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
   document.documentElement.classList.add("js");
