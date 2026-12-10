@@ -36,7 +36,7 @@ window.SITE = {
   ],
   details: ["exeter, NH", "class of 2029"],   // the small grey line under the bio
   resume: "James Moon---Résumé.pdf",           // file name of the résumé; "" hides the link
-  photo: "images/me.jpg",                            // small round photo beside the name, e.g. "images/james.jpg"
+  photo: "me.jpg",                            // small round photo beside the name, e.g. "images/james.jpg"
   blackAndWhite: false,                  // true shows every photo in black and white to match the site
 
   /* ---------- Ventures (click to expand) ---------- */
