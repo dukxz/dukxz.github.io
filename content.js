@@ -42,13 +42,13 @@ window.SITE = {
   /* ---------- Ventures (click to expand) ---------- */
   ventures: [
     {
-      name: "PRAXIS",
+      name: "PRAXIS.",
       line: "private debate coaching, built and run solo.",
       year: "2025–now",
       role: "founder",
       result: "coached MS champions at stanford and harvard",
       text: [
-        "i started PRAXIS in june 2025 to teach what i wish someone had taught me: how an argument works before the speed and the jargon.",
+        "i started PRAXIS. in june 2025 to teach what i wish someone had taught me: how an argument works before the speed and the jargon.",
         "i handle all of it, from finding students to writing every lesson. my middle school public forum team won the stanford and harvard middle school divisions, then reached the final round of the middle school tournament of champions."
       ],
       image: "",                             // photo shown when this venture is opened
