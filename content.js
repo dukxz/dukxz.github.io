@@ -8,7 +8,7 @@ window.SITE = {
     "sophomore at phillips exeter. i hold a tournament of champions bid in lincoln-douglas and have ranked as high as #5 in the world. when i'm not competing, i coach the middle school team that won stanford and harvard, write poems that earned a national scholastic medal, and originated two roles in a john cariani premiere."
   ],
   details: ["exeter, NH", "class of 2029"],  
-  resume: "James Moon---Résumé.pdf",      
+  resume: "James Moon---Resume.pdf",      
   photo: "me.jpg",                      
   blackAndWhite: false,                  
 
