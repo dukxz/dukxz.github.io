@@ -15,6 +15,12 @@
       including its trailing comma, and paste it below.
     - If the page goes blank after an edit, a comma or quote
       is missing near the last thing you changed.
+
+  Photos:
+    - Put photo files in a folder called "images" next to index.html.
+    - Then write the file name where it says image or photo,
+      e.g. "images/praxis.jpg". Leave "" for no photo.
+    - JPG or PNG, under about 500 KB each, keeps the site fast.
   ============================================================
 */
 
@@ -23,83 +29,82 @@ window.SITE = {
   /* ---------- Top of the page ---------- */
   name: "James Moon",
   initials: "JM",                       // shown top left
-  lead: "I make",                       // the words before the flipping box
-  words: ["arguments", "poems", "companies", "essays", "scenes"],  // the flipping words
+  lead: "i make",                       // the words before the flipping box
+  words: ["arguments", "poems", "companies", "teams", "scenes"],  // the flipping words
   bio: [
-    "I'm a sophomore at Phillips Exeter. I reached as high as global #5 in Lincoln-Douglas debate."
+    "sophomore at phillips exeter. i hold a tournament of champions bid in lincoln-douglas and have ranked as high as #5 in the world. when i'm not competing, i coach the middle school team that won stanford and harvard, write poems that earned a national scholastic medal, and originated two roles in a john cariani premiere."
   ],
-  details: ["Exeter, NH", "class of 2029"],   // the small grey line under the bio
-  resume: "James Moon---Résumé.pdf",           // file name of the résumé; "" hides the link
+  details: ["exeter, NH", "class of 2029"],   // the small grey line under the bio
+  resume: "James Moon---Résumé.pdf",           // file name of the résumé; "" hides the link
+  photo: "images/me.jpg",                            // small round photo beside the name, e.g. "images/james.jpg"
+  blackAndWhite: false,                  // true shows every photo in black and white to match the site
 
   /* ---------- Ventures (click to expand) ---------- */
   ventures: [
     {
       name: "PRAXIS",
-      line: "Private coaching in argument and debate.",
-      year: "2025–",
-      role: "Founder",
-      result: "Coached Stanford and Harvard MS champions",
+      line: "private debate coaching, built and run solo.",
+      year: "2025–now",
+      role: "founder",
+      result: "coached MS champions at stanford and harvard",
       text: [
-        "I started PRAXIS in June 2025 to teach what I wish someone had taught me early.",
-        "I run all of it myself. The middle school Public Forum team I coach won both the Stanford and Harvard middle school divisions."
+        "i started PRAXIS in june 2025 to teach what i wish someone had taught me: how an argument works before the speed and the jargon.",
+        "i handle all of it, from finding students to writing every lesson. my middle school public forum team won the stanford and harvard middle school divisions, then reached the final round of the middle school tournament of champions."
       ],
+      image: "",                             // photo shown when this venture is opened
       url: ""                                // a website link, or "" for none
     },
     {
-      name: "NOVA Debate Camp",
-      line: "A free online Lincoln-Douglas camp, run by debaters.",
+      name: "NOVA",
+      line: "a free online lincoln-douglas camp, taught by nationally competitive debaters.",
       year: "2026",
-      role: "Head of Curriculum",
+      role: "head of curriculum",
       result: "50 hours taught live",
       text: [
-        "NOVA costs nothing, and its instructors are picked for their competitive records.",
-        "I led the curriculum for Summer 2026, wrote about 30 hours of material, and taught 50 hours myself across two week-long sessions."
+        "good debate camps cost thousands of dollars. NOVA costs nothing, and its instructors are picked for their competitive records.",
+        "for summer 2026 i ran the curriculum, wrote the 30-hour advanced track, and taught 50 hours live across two week-long sessions."
       ],
+      image: "",
       url: ""
     },
   ],
 
   /* ---------- Experience ---------- */
-  experience: [
-    { title: "President", org: "Daniel Webster Debate Society", years: "2026–", note: "Leading the oldest high school debate society in the country." },
-    { title: "President", org: "EXTEND", years: "2026–", note: "Taking the Harkness method to other schools." },
-    { title: "Correspondent", org: "The Pendulum & The Asian Magazine", years: "2026–", note: "Writing for two campus publications." },
-    { title: "Lab Leader", org: "Outreach Debate", years: "2026", note: "Volunteer instructor at a free summer debate camp." },
-    { title: "Lecturer", org: "Asian American Footsteps Conference", years: "2026", note: "A 90-minute seminar at the Winsor School on Techno-Orientalism." },
-    { title: "Actor", org: "DRAMAT, Exeter theater", years: "2025–", note: "MARTY and DEREK in the first-ever production of John Cariani's Darker the Night, Brighter the Stars, after workshopping the script with him; back as TEDDY in this winter's production. Also LEO, the lead in the short film Extraordinary, and Murderer 1 in Macbeth." },
-    { title: "Volunteer", org: "Myanmar Humanitarian Fundraising Street Fair", years: "2026", note: "About 20 hours helping a fundraiser that raised $35,217." },
+  experience: [   // most impressive first; image: a photo that previews on hover
+    { title: "president", org: "daniel webster debate society", years: "2026–now", note: "running the oldest high school debate society in the country.", image: "" },
+    { title: "president", org: "EXTEND", years: "2026–now", note: "implementing exeter's harkness method in schools that haven't tried it.", image: "" },
+    { title: "actor", org: "exeter theater and film", years: "2025–now", note: "originated MARTY and DEREK in the first production of john cariani's darker the night, brighter the stars, after workshopping the script with him over zoom; my name is in its acknowledgments. back as TEDDY this winter. also LEO, the lead in the short film extraordinary, and MURDERER 1 in macbeth.", image: "images/macbeth.jpg" },
+    { title: "lecturer", org: "asian american footsteps conference", years: "2026", note: "taught a 90-minute seminar at the winsor school on techno-orientalism, dissecting how the cyberpunk genre black-boxes east asia.", image: "" },
   ],
 
   /* ---------- Recognition ---------- */
-  recognition: [
-    { title: "1st Speaker of 231", org: "National Speech & Debate Season Opener, Varsity LD", years: "Sep 2026" },
-    { title: "Quarterfinalist, 7th Speaker", org: "Loyola Invitational, Varsity LD", years: "2026" },
-    { title: "Octafinalist, 7th Speaker", org: "Columbia University Invitational, Varsity LD", years: "2026" },
-    { title: "Semifinalist", org: "Harrison Round Robin, 12 invited debaters", years: "2026" },
-    { title: "Sibley Poetry Prize, 2nd Place", org: "Phillips Exeter, the only freshman to place", years: "Jun 2026" },
-    { title: "National Silver Medal", org: "Scholastic Art & Writing Awards, plus two Gold Keys and two Silver Keys", years: "2026" },
-    { title: "Finalist, Writing Against Hunger", org: "One of 7; invited as a reader to WSCAH's Rocks the Block", years: "Apr 2026" },
-    { title: "UNSILENCED", org: "Two original poems, on memory loss and pandemic-era hunger", years: "Jan 2026" },
+  recognition: [   // most impressive first
+    { title: "tournament of champions bid", org: "loyola invitational; quarterfinalist and 7th speaker of 129", years: "2026" },
+    { title: "1st speaker of 231", org: "national speech & debate season opener; beat top-ranked debaters in prelims", years: "2026" },
+    { title: "2nd speaker of 175", org: "TOC digital speech & debate series #1; went undefeated in prelims", years: "2025" },
+    { title: "national poetry medalist", org: "scholastic art & writing awards, with two gold keys and two silver keys", years: "2026" },
+    { title: "sibley poetry prize runner-up", org: "phillips exeter's poetry portfolio prize; the only freshman to place", years: "2026" },
+    { title: "WSCAH finalist", org: "one of 7 finalists; invited to read at WSCAH's rocks the block", years: "2026" },
   ],
 
   /* ---------- Writing ---------- */
   substack: {
     name: "ipse dixit",
     url: "https://dukxz.substack.com",       // no slash at the end
-    blurb: "usually about debate. okay, sometimes."
+    blurb: "usually about debate. fine, sometimes not."
   },
   posts: [   // newest first
-    { title: "The Plight of Independent Debaters", dek: "please sir, i want some more tournaments", date: "Nov 2026", url: "https://dukxz.substack.com/p/the-plight-of-independent-debaters" },
-    { title: "On Defaulting", dek: "intervention... before the 1AC?", date: "Aug 2026", url: "https://dukxz.substack.com/p/on-defaulting" },
+    { title: "the plight of independent debaters", dek: "please sir, i want some more tournaments", date: "nov 2026", url: "https://dukxz.substack.com/p/the-plight-of-independent-debaters" },
+    { title: "on defaulting", dek: "intervention... before the 1AC?", date: "aug 2026", url: "https://dukxz.substack.com/p/on-defaulting" },
   ],
 
   /* ---------- Contact ---------- */
   emailUser: "jhmoon",          // the part before the @
   emailDomain: "exeter.edu",    // the part after the @ (split so spam bots can't read it)
   contactHeading: "say hey!",
-  contactNote: "coaching, writing, etc.",
+  contactNote: "coaching, writing, collaborations, or a good argument.",
   links: [
-    { label: "Substack", url: "https://dukxz.substack.com/" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/james-moon-resume/" },
+    { label: "substack", url: "https://dukxz.substack.com/" },
+    { label: "youtube", url: "https://www.youtube.com/@PhillipsExeterJM" },
   ],
 };

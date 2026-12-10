@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>James Moon</title>
+<meta name="description" content="James Moon: Lincoln-Douglas debater, poet and founder of PRAXIS, at Phillips Exeter Academy.">
+<meta property="og:title" content="James Moon">
+<meta property="og:description" content="Lincoln-Douglas debater, poet and founder of PRAXIS, at Phillips Exeter Academy.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0b'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle' letter-spacing='-1'%3EJM%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="A clean black-and-white personal website template with a bold name, a subtitle whose last word flips between roles in a black marker box, and index-style sections for ventures, experience, Substack writing and contact. Ventures expand in place, rows get a soft highlight on hover, and there is a dark mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +25,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;font-feature-settings:normal}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .col{width:min(880px,100% - 2*max(5vw,18px));margin:0 auto}
@@ -45,22 +52,49 @@ body{transition:background-color .35s ease,color .35s ease}
 .word{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .says:hover .word{transform:rotate(2deg) scale(1.04)}
 .row .t{display:inline-block;transition:transform .25s ease}
-a.row:hover .t,summary.row:hover .t,li.row:hover .t{transform:translateX(4px)}
+a.row:hover .t,summary.row:hover .t{transform:translateX(4px)}
 .copy.ok{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{50%{transform:scale(1.08)}}
 .social a{transition:border-color .2s,transform .2s}
 .social a:hover{transform:translateY(-2px)}
 footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 .bar .me{display:inline-block;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.bar .me:hover{transform:rotate(-8deg)}
+
+/* photos */
+.face{display:inline-block;width:.8em;height:.8em;margin-left:.16em;vertical-align:-.04em;border-radius:50%;overflow:hidden;border:.045em solid var(--ink);transform:rotate(-8deg);animation:popin .6s cubic-bezier(.3,1.5,.5,1) both;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.mast h1:hover .face{transform:rotate(6deg) scale(1.06)}
+@keyframes popin{from{opacity:0;transform:scale(.4) rotate(-30deg)}}
+.mono img{filter:grayscale(1) contrast(1.06)}
+.shot{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:4px 0 14px;background:var(--soft)}
+@media (hover:hover){.row.has-img .t::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mute);margin-left:.5em;vertical-align:middle}}
+.row .inl{display:none;grid-column:1/-1;width:min(100%,360px);aspect-ratio:3/2;object-fit:cover;border-radius:8px;margin-top:10px;background:var(--soft)}
+@media (hover:none){.row .inl{display:block}}
+.peek{position:fixed;left:0;top:0;width:240px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(var(--x,0),var(--y,0)) rotate(-3deg) scale(.92);transition:opacity .2s ease,transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.18);background:var(--soft)}
+.peek.on{opacity:1;transform:translate(var(--x,0),var(--y,0)) rotate(-3deg) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover;display:block}
+@media (hover:none){.peek{display:none}}
+
+/* smoothing: word box width, venture open/close, theme switch ripple */
+:root{interpolate-size:allow-keywords}
+.word{transition:transform .35s cubic-bezier(.3,1.6,.5,1),width .45s cubic-bezier(.2,.8,.2,1)}
+.word span{white-space:nowrap}
+details::details-content{block-size:0;overflow:hidden;transition:block-size .45s cubic-bezier(.2,.7,.2,1),content-visibility .45s allow-discrete}
+details[open]::details-content{block-size:auto}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.vt,.vt *{transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">skip to content</a>
 <div class="prog" id="prog" aria-hidden="true"></div>
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 
 <style>
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background-color .35s ease}
+.top{position:sticky;top:0;z-index:10;border-bottom:1px solid transparent;transition:background-color .35s ease,border-color .3s ease;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+.top.lifted{border-bottom-color:var(--line)}
+::selection{background:var(--ink);color:var(--bg)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
 .bar .me{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em}
 .bar nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
@@ -83,8 +117,8 @@ footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 <div class="bar">
   <a class="me" href="#" id="initials">JM</a>
   <nav aria-label="Primary">
-    <a href="#ventures">Work</a><a href="#recognition">Recognition</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
-    <button id="theme" type="button" aria-label="Switch light or dark mode">Dark</button>
+    <a href="#ventures">work</a><a href="#recognition">recognition</a><a href="#writing">writing</a><a href="#contact">contact</a>
+    <button id="theme" type="button" aria-label="Switch light or dark mode">dark</button>
   </nav>
 </div>
 </div>
@@ -105,11 +139,14 @@ main{padding-bottom:16px}
 @media(min-width:760px){.sec>h2{position:sticky;top:84px;align-self:start}}
 @media(max-width:760px){.sec{grid-template-columns:1fr}}
 .list{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;padding:13px 12px;margin:0 -12px;border-bottom:1px solid var(--line);align-items:baseline;border-radius:6px;transition:background .2s}
+.row{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row::before{content:"";position:absolute;inset:0 -12px;border-radius:8px;background:var(--soft);opacity:0;transition:opacity .2s;z-index:-1}
 .row .t{font-weight:500;font-size:17px}
-.row .r{color:var(--mute);white-space:nowrap;font-size:15px}
-.row .sub{grid-column:1/-1;color:var(--mute);font-size:15px}
-a.row:hover,summary.row:hover{background:var(--soft)}
+.row .r{color:var(--mute);white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+.row .sub{grid-column:1/-1;color:var(--mute);font-size:15px;line-height:1.55;max-width:62ch}
+.row .at{color:var(--mute);font-weight:400;margin:0 .3em}
+.row .org{font-weight:400}
+a.row:hover::before,summary.row:hover::before{opacity:1}
 a.row .r::after{content:"→";display:inline-block;margin-left:8px;transition:transform .2s}
 a.row:hover .r::after{transform:translateX(4px)}
 .more{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;font-weight:500;font-size:15px;margin:22px 10px 0 0;transition:background .2s,color .2s}
@@ -132,26 +169,26 @@ details[open] summary.row{border-bottom-color:transparent}
 @keyframes in{from{opacity:0;transform:translateY(-4px)}}
 </style>
 <section class="sec" id="ventures" aria-labelledby="h-v">
-  <h2 id="h-v">Ventures<sup id="nv"></sup></h2>
+  <h2 id="h-v">ventures<sup id="nv"></sup></h2>
   <div id="vlist"></div>
 </section>
 
 <section class="sec" id="experience" aria-labelledby="h-e">
-  <h2 id="h-e">Experience</h2>
+  <h2 id="h-e">experience</h2>
   <ul class="list" id="elist"></ul>
 </section>
 
 <section class="sec" id="recognition" aria-labelledby="h-r">
-  <h2 id="h-r">Recognition</h2>
+  <h2 id="h-r">recognition</h2>
   <ul class="list" id="rlist"></ul>
 </section>
 
 <section class="sec" id="writing" aria-labelledby="h-w">
-  <h2 id="h-w">Writing</h2>
+  <h2 id="h-w">writing</h2>
   <div>
     <p style="margin:8px 0 10px;color:var(--mute)" id="wblurb"></p>
     <ul class="list" id="plist"></ul>
-    <a class="more solid" id="subscribe" href="#">Subscribe</a><a class="more" id="archive" href="#">All posts</a>
+    <a class="more solid" id="subscribe" href="#">subscribe</a><a class="more" id="archive" href="#">all posts</a>
   </div>
 </section>
 
@@ -167,7 +204,7 @@ details[open] summary.row{border-bottom-color:transparent}
 .social a:hover{border-color:var(--ink)}
 </style>
 <section class="sec" id="contact" aria-labelledby="h-c">
-  <h2 id="h-c">Contact</h2>
+  <h2 id="h-c">contact</h2>
   <div>
     <p class="hello" id="hello"></p>
     <div class="mail" id="mail"></div>
@@ -181,7 +218,7 @@ details[open] summary.row{border-bottom-color:transparent}
 footer{border-top:1px solid var(--line);padding:20px 0 56px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mute);font-size:14px}
 footer a:hover{color:var(--ink)}
 </style>
-<footer class="col"><span>© <span id="yr">2026</span> <span id="fname"></span></span><a href="#">Back to top ↑</a></footer>
+<footer class="col"><span>© <span id="yr">2026</span> <span id="fname"></span></span><a href="#">back to top ↑</a></footer>
 
 <script src="content.js"></script>
 <script>
@@ -198,20 +235,30 @@ const $=id=>document.getElementById(id);
 document.title=S.name;
 $("initials").textContent=S.initials||"";
 $("name").setAttribute("aria-label",S.name);
-$("name").innerHTML=[...S.name].map((c,i)=>c===" "?" ":`<span class="ch" aria-hidden="true" style="--n:${i}">${esc(c)}</span>`).join("");$("fname").textContent=S.name;
+$("name").innerHTML=[...S.name].map((c,i)=>c===" "?" ":`<span class="ch" aria-hidden="true" style="--n:${i}">${esc(c)}</span>`).join("")+
+  (S.photo?`<span class="face" style="animation-delay:${S.name.length*35+250}ms"><img src="${esc(S.photo)}" alt="photo of ${esc(S.name)}"></span>`:"");
+if(S.blackAndWhite!==false)document.documentElement.classList.add("mono");$("fname").textContent=S.name;
 $("lead").textContent=S.lead||"";
 $("word").innerHTML=`<span>${esc(words[0]||"")}</span>`;
 $("bio").innerHTML=(S.bio||[]).map(p=>`<p>${esc(p)}</p>`).join("")+
   `<p class="m">${(S.details||[]).map(esc).join(" · ")}${S.resume?` · <a class="u" href="${esc(S.resume)}">résumé ↗</a>`:""}</p>`;
 const sb=S.substack||{};
-$("wblurb").innerHTML=`I write <a class="u" style="color:var(--ink)" href="${esc(sb.url)}/">${esc(sb.name)}</a> on Substack. ${esc(sb.blurb||"")}`;
+$("wblurb").innerHTML=`i write <a class="u" style="color:var(--ink)" href="${esc(sb.url)}/">${esc(sb.name)}</a> on substack. ${esc(sb.blurb||"")}`;
 $("subscribe").href=sb.url+"/subscribe";$("archive").href=sb.url+"/archive";
 $("hello").textContent=S.contactHeading||"";
 $("social").innerHTML=(S.links||[]).map(l=>`<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("");
 
 const w=$("word");let wi=0;
+const setWord=t=>{
+  const from=w.getBoundingClientRect().width;
+  const m=w.cloneNode();m.style.cssText="position:absolute;visibility:hidden;width:auto;transition:none";
+  m.innerHTML=`<span>${esc(t)}</span>`;w.parentNode.appendChild(m);const to=m.getBoundingClientRect().width;m.remove();
+  w.style.width=from+"px";w.innerHTML=`<span>${esc(t)}</span>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.width=to+"px"}));
+};
+addEventListener("resize",()=>{w.style.width=""});
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-  setInterval(()=>{wi=(wi+1)%words.length;w.innerHTML=`<span>${esc(words[wi])}</span>`},2300);
+  setInterval(()=>{wi=(wi+1)%words.length;setWord(words[wi])},2300);
 }
 
 $("nv").textContent=ventures.length;
@@ -219,14 +266,28 @@ $("vlist").innerHTML=ventures.map(v=>`
   <details>
     <summary class="row"><span class="t">${esc(v.name)}</span><span class="r">${esc(v.year)}<span class="pm" aria-hidden="true">+</span></span><span class="sub">${esc(v.line)}</span></summary>
     <div class="story">
+      ${v.image?`<img class="shot" src="${esc(v.image)}" alt="${esc(v.name)}" loading="lazy">`:""}
       <div class="chips"><span>${esc(v.role)}</span><span>${esc(v.result)}</span></div>
       ${v.text.map(p=>`<p>${esc(p)}</p>`).join("")}
-      ${v.url?`<p><a class="u" href="${esc(v.url)}">Visit the site ↗</a></p>`:""}
+      ${v.url?`<p><a class="u" href="${esc(v.url)}">visit the site ↗</a></p>`:""}
     </div>
   </details>`).join("");
 
 $("elist").innerHTML=roles.map(r=>`
-  <li class="row"><span class="t">${esc(r.title)}, ${esc(r.org)}</span><span class="r">${esc(r.years)}</span><span class="sub">${esc(r.note)}</span></li>`).join("");
+  <li class="row${r.image?" has-img":""}"${r.image?` data-img="${esc(r.image)}"`:""}><span class="t">${esc(r.title)}<span class="at">@</span><span class="org">${esc(r.org)}</span></span><span class="r">${esc(r.years)}</span><span class="sub">${esc(r.note)}</span>${r.image?`<img class="inl" src="${esc(r.image)}" alt="${esc(r.org)}" loading="lazy">`:""}</li>`).join("");
+
+/* photo preview that follows the cursor over experience rows */
+const peek=$("peek"),pimg=peek.querySelector("img");
+if(matchMedia("(hover:hover)").matches){
+  document.querySelectorAll(".row.has-img").forEach(row=>{
+    row.addEventListener("mouseenter",()=>{pimg.src=row.dataset.img;peek.classList.add("on")});
+    row.addEventListener("mouseleave",()=>peek.classList.remove("on"));
+    row.addEventListener("mousemove",e=>{
+      const w=240,hh=180,x=Math.min(e.clientX+24,innerWidth-w-12),y=Math.min(Math.max(e.clientY-hh/2,12),innerHeight-hh-12);
+      peek.style.setProperty("--x",x+"px");peek.style.setProperty("--y",y+"px");
+    });
+  });
+}
 
 $("rlist").innerHTML=honors.map(r=>`
   <li class="row"><span class="t">${esc(r.title)}</span><span class="r">${esc(r.years)}</span><span class="sub">${esc(r.org)}</span></li>`).join("");
@@ -235,23 +296,32 @@ $("plist").innerHTML=posts.map(p=>`
   <li><a class="row" href="${esc(p.url)}"><span class="t">${esc(p.title)}</span><span class="r">${esc(p.date)}</span><span class="sub">${esc(p.dek)}</span></a></li>`).join("");
 
 const mail=user+"@"+domain;
-$("mail").innerHTML=`<a href="mailto:${esc(mail)}">${esc(mail)}</a><button class="copy" type="button" id="copy">Copy</button>`;
+$("mail").innerHTML=`<a href="mailto:${esc(mail)}">${esc(mail)}</a><button class="copy" type="button" id="copy">copy</button>`;
 $("why").textContent=why;
 $("copy").addEventListener("click",async e=>{
   const b=e.currentTarget;
-  try{await navigator.clipboard.writeText(mail);b.textContent="Copied!";b.classList.remove("ok");void b.offsetWidth;b.classList.add("ok")}catch{b.textContent="Select it above"}
-  setTimeout(()=>{b.textContent="Copy"},1500);
+  try{await navigator.clipboard.writeText(mail);b.textContent="copied!";b.classList.remove("ok");void b.offsetWidth;b.classList.add("ok")}catch{b.textContent="select it above"}
+  setTimeout(()=>{b.textContent="copy"},1500);
 });
 
 const root=document.documentElement,tb=$("theme");
 const isDark=()=>(root.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark";
-const label=()=>{tb.textContent=isDark()?"Light":"Dark"};
+const label=()=>{tb.textContent=isDark()?"light":"dark"};
 try{const s=localStorage.getItem("theme");if(s)root.dataset.theme=s}catch{}
 label();
 tb.addEventListener("click",()=>{
-  const next=isDark()?"light":"dark";root.dataset.theme=next;
-  try{localStorage.setItem("theme",next)}catch{}
-  label();
+  const next=isDark()?"light":"dark";
+  const apply=()=>{root.dataset.theme=next;try{localStorage.setItem("theme",next)}catch{}label()};
+  if(!document.startViewTransition||matchMedia("(prefers-reduced-motion: reduce)").matches){apply();return}
+  const r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  const end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  root.classList.add("vt");
+  const vt=document.startViewTransition(apply);
+  vt.finished.finally(()=>root.classList.remove("vt"));
+  vt.ready.then(()=>{
+    root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${end}px at ${x}px ${y}px)`]},
+      {duration:600,easing:"cubic-bezier(.2,.7,.2,1)",pseudoElement:"::view-transition-new(root)"});
+  }).catch(()=>{});
 });
 $("yr").textContent=new Date().getFullYear();
 
@@ -259,7 +329,9 @@ $("yr").textContent=new Date().getFullYear();
 const prog=$("prog"),navs=[...document.querySelectorAll(".bar nav a")];
 const secs=navs.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
 let ticking=false;
+const top=document.querySelector(".top");
 const onScroll=()=>{ticking=false;
+  top.classList.toggle("lifted",scrollY>8);
   const h=document.documentElement.scrollHeight-innerHeight;
   prog.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`;
   let cur=null;for(const sec of secs){if(sec.getBoundingClientRect().top<innerHeight*.35)cur=sec}
